@@ -1,0 +1,4 @@
+include model_test.ipynb make_gll_model.py CITATION.cff
+include DATA/Par_file DATA/SOURCE
+include models/demo_velocity_model.mat
+include tests/test_wd.py

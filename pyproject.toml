@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "seisflows-wd"
+version = "3.5.6+wd.1"
+description = "2D wave-equation dispersion inversion with SeisFlows and SPECFEM2D"
+readme = "README.md"
+requires-python = ">=3.10,<3.13"
+license = "GPL-3.0-only"
+license-files = ["LICENSE", "LICENSE.SeisFlows"]
+authors = [{name = "Chang Zhang"}, {name = "adjTomo Dev Team"}]
+dependencies = [
+    "numpy>=1.23,<2",
+    "scipy>=1.10",
+    "matplotlib>=3.6",
+    "obspy>=1.4.2",
+    "setuptools<81",
+    "pyyaml>=6",
+    "pypdf",
+    "dill",
+]
+
+[project.urls]
+Repository = "https://github.com/zhangchang271/SeisFlows-WD"
+
+[project.optional-dependencies]
+notebook = ["jupyterlab>=4", "nbconvert>=7"]
+test = ["pytest>=7", "nbformat>=5"]
+waveform = ["pysep-adjtomo", "pyatoa>=0.4.2", "ipython"]
+
+[project.scripts]
+seisflows = "seisflows.seisflows:main"
+
+[tool.setuptools.packages.find]
+include = ["seisflows", "seisflows.*"]
+
+[tool.setuptools.package-data]
+"seisflows.system.runscripts" = ["run", "submit", "custom_*-wisteria"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
